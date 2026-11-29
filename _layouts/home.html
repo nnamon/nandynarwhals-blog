@@ -1,24 +1,34 @@
 ---
 layout: archive
 ---
+{%- assign locale = page.locale | default: layout.locale | default: site.locale %}
 
-{% include group-by-array collection=site.posts field="tags" %}
+{{ content }}
 
-<h3 class="archive__subtitle">{{ site.data.ui-text[site.locale].sticky_posts | default: "Stickied Posts" }}</h3>
+{%- comment -%}
+  Customised from the Minimal Mistakes home layout: posts tagged "sticky"
+  are listed above the paginated recent posts.
+{%- endcomment -%}
+{% assign sticky_posts = site.tags.sticky %}
+{% if sticky_posts %}
+<h3 class="archive__subtitle">{{ site.data.ui-text[locale].sticky_posts | default: "Stickied Posts" }}</h3>
 
-{% for tag in group_names %}
-  {% if tag == "sticky" %}
-    {% assign posts = group_items[forloop.index0] %}
-    {% for post in posts %}
-      {% include archive-single.html %}
-    {% endfor %}
-  {% endif %}
-{% endfor %}
+<div class="entries-list">
+  {% include documents-collection.html locale=locale entries=sticky_posts type="list" %}
+</div>
+{% endif %}
 
-<h3 class="archive__subtitle">{{ site.data.ui-text[site.locale].recent_posts | default: "Recent Posts" }}</h3>
+<h3 class="archive__subtitle">{{ site.data.ui-text[locale].recent_posts | default: "Recent Posts" }}</h3>
 
-{% for post in paginator.posts %}
-  {% include archive-single.html %}
-{% endfor %}
+{% if paginator %}
+  {% assign posts = paginator.posts %}
+{% else %}
+  {% assign posts = site.posts %}
+{% endif %}
 
-{% include paginator.html %}
+{% assign entries_layout = page.entries_layout | default: 'list' %}
+<div class="entries-{{ entries_layout }}">
+  {% include documents-collection.html locale=locale entries=posts type=entries_layout %}
+</div>
+
+{% include paginator.html locale=locale %}
