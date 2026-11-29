@@ -5,6 +5,10 @@
 # For technical reasons, this file is *NOT* reloaded automatically when you use
 # `jekyll serve`. If you change this file, please restart the server process.
 
+# Theme Settings
+theme                    : "minimal-mistakes-jekyll"
+minimal_mistakes_skin    : "default"
+
 # Site Settings
 locale                   : "en"
 title                    : "Nandy Narwhals CTF Team ▌"
@@ -17,6 +21,7 @@ repository               : "nnamon/nandynarwhals-blog" # GitHub username/repo-na
 teaser                   : # path of fallback teaser image, e.g. "/assets/images/500x300.png"
 # breadcrumbs            : false # true, false (default)
 words_per_minute         : 200
+copyright                : "amon" # footer copyright name (previously site.name)
 comments:
   provider               : "disqus" # false (default), "disqus", "discourse", "facebook", "google-plus", "staticman", "custom"
   disqus:
@@ -28,22 +33,6 @@ comments:
     appid                :
     num_posts            : # 5 (default)
     colorscheme          : # "light" (default), "dark"
-staticman:
-  allowedFields          : ['name', 'email', 'url', 'message']
-  branch                 : "master"
-  commitMessage          : "New comment."
-  filename               : comment-{@timestamp}
-  format                 : "yml"
-  moderation             : true
-  path                   : "docs/_data/comments/{options.slug}" # "/_data/comments/{options.slug}" (default)
-  requiredFields         : ['name', 'email', 'message']
-  transforms:
-    email                : "md5"
-  generatedFields:
-    date:
-      type               : "date"
-      options:
-        format           : "iso8601" # "iso8601" (default), "timestamp-seconds", "timestamp-milliseconds"
 atom_feed:
   path                   : # blank (default) uses feed.xml
 
@@ -69,10 +58,13 @@ social:
   links: # An array of links to social media profiles
 
 # Analytics
+# Universal Analytics (UA-*) was shut down by Google in July 2023 and no longer
+# collects data. To re-enable, create a GA4 property and use:
+#   provider: "google-gtag"  /  tracking_id: "G-XXXXXXXXXX"
 analytics:
-  provider               : "google-universal" # false (default), "google", "google-universal", "custom"
+  provider               : false # false (default), "google", "google-universal", "google-gtag", "custom"
   google:
-    tracking_id          : "UA-105106583-1"
+    tracking_id          :
 
 
 # Site Author
@@ -107,6 +99,19 @@ author:
   xing             :
   youtube          : "https://www.youtube.com/channel/UCXzhZjmCDAi8lTYoHc50GtA" # "https://youtube.com/c/MichaelRoseDesign"
 
+# Site Footer
+footer:
+  links:
+    - label: "Twitter"
+      icon: "fab fa-fw fa-square-x-twitter"
+      url: "https://twitter.com/nn_amon"
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/nnamon"
+    - label: "GitLab"
+      icon: "fab fa-fw fa-gitlab"
+      url: "https://gitlab.com/nnamon"
+
 
 # Reading Files
 include:
@@ -116,6 +121,10 @@ exclude:
   - "*.sublime-project"
   - "*.sublime-workspace"
   - vendor
+  - Gemfile.lock
+  - .jekyll-cache
+  - README.md
+  - LICENSE.txt
   - .asset-cache
   - .bundle
   - .jekyll-assets-cache
@@ -168,7 +177,9 @@ kramdown:
 # Sass/SCSS
 sass:
   sass_dir: _sass
-  style: compressed # http://sass-lang.com/documentation/file.SASS_REFERENCE.html#output_style
+  style: compressed # https://sass-lang.com/documentation/file.SASS_REFERENCE.html#output_style
+  quiet_deps: true
+  silence_deprecations: ['import']
 
 
 # Outputting
@@ -184,14 +195,7 @@ plugins:
   - jekyll-sitemap
   - jekyll-gist
   - jekyll-feed
-  - jemoji
-
-# mimic GitHub Pages with --safe
-whitelist:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
+  - jekyll-include-cache
   - jemoji
 
 

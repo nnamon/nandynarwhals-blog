@@ -10,7 +10,6 @@ excerpt: "Tutorials written by the Nandy Narwhals team."
 author_profile: true
 ---
 
-{% include base_path %}
 {% include group-by-array collection=site.posts field="tags" %}
 
 <h3 class="archive__subtitle">Scripting for CTFs</h3>
